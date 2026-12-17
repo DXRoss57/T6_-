@@ -53,3 +53,38 @@ Teacher instructions: [`week09_midterm.md`](reports/instructions/week09_midterm.
 - Teacher reference evidence: `reports/figures/teacher_metrics_reference.jpg`; cleaned values 270.5, 100%, 0, and about 5.06. Own metrics remain unchanged.
 - `reports/prepare_midterm.py` generates optional rendered previews under `reports/source_previews/`. It does not replace the submission images in `reports/figures/`.
 - Earlier checkpoints were pushed before the deadline. The time of the latest correction does not establish that it was part of the version graded at 11:50.
+
+---
+
+### Week 10：關鍵字檢索 vs 語意檢索
+- [x] 完成 `notebooks/10_setup.ipynb`（路徑設定、`.gitignore`、`requirements.txt`、載入 `models/bge-small-zh-v1.5`、預計算向量）
+- [x] 完成 `notebooks/10_vector_similarity.ipynb` 全部 7 個 `TODO` 與 3 題反思並保留輸出
+- [x] 產生 `week10_retrieval_comparison.json`（327 個 chunks；`hit@3`：TF-IDF `0.40`、BM25 `0.50`、Dense `0.80`）
+- [x] 更新 `AI_USAGE.md`（Week 10 段落）
+
+### Week 12: Chunking Strategies & Vector Index
+- [x] 完成 `notebooks/12_vector_indexing.ipynb` 全部 `TODO` 與 3 題反思並保留輸出
+- [x] 加入 `src/rechunk_v2.py` 並產生 `data/processed_v2/`（策略 D：264 個 chunks）與向量索引 `data/embeddings/week12_v2_emb.npy`
+- [x] 產生 `week12_retrieval_eval.json`
+- [x] 更新 `.gitignore`（忽略 `data/processed_v2/`、`data/processed_v2_800/`、`data/embeddings/`）與 `AI_USAGE.md`（Week 12 段落）
+
+| 策略 | chunks | hit@1 | hit@3 | hit@5 | 前3名總字數(中位數) | 前5名總字數(最大) |
+|---|---:|---:|---:|---:|---:|---:|
+| A 第8週 | 327 | 0.67 | 0.75 | 0.79 | 881 | 13451 |
+| B 固定長度+重疊 | 808 | 0.38 | 0.67 | 0.83 | 1500 | 2500 |
+| C 依條文(無標題) | 264 | 0.50 | 0.67 | 0.83 | 708 | 2015 |
+| D 依條文+標題 | 264 | 0.54 | 0.71 | 0.88 | 709 | 1832 |
+
+### Week 13 & 14: API Key Setup, RAG Pipeline & Streamlit App
+- [x] 建立 `.env`（已於 `.gitignore` 忽略）並完成 `notebooks/13_api_check.ipynb` 產生 `week13_api_check.json`
+- [x] **檢索 R**：`retrieve`，使用第 12 週的索引（策略 D）取前 5 名
+- [x] **組合提示 A**：`build_prompt`，只送中文 `embed_text`
+- [x] **生成 G**：Groq `openai/gpt-oss-120b`，引用條號、找不到就說找不到
+- [x] **11 題測試**：答對 **5 / 8**，校規沒有時說找不到 **3 / 3**（結果存於 `week14_rag_results.json`）
+- [x] **自己出 3 題並親自查證**（2 題正確、1 題正確回答找不到）
+- [x] （自學，12/27 前）Streamlit 網頁介面 `app/app.py`（已加入學號/姓名、3 個範例問題按鈕、`top-k` 滑桿）
+
+執行 Streamlit 介面方式（專案根目錄、啟動 `.venv`）：
+```bash
+streamlit run app/app.py
+```

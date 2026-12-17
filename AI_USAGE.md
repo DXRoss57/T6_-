@@ -7,7 +7,7 @@
 
 | 工具 (例：ChatGPT、Gemini、Claude、Copilot) | 版本 / 方案 (例：免費版) | 用在哪幾週 |
 |---|---|---|
-| Gemini / ChatGPT | 免費版 | Week 04, Week 08, Week 09 |
+| Gemini / ChatGPT | 免費版 | Week 04, Week 08, Week 09, Week 10, Week 12, Week 13, Week 14 |
 
 ---
 
@@ -77,3 +77,31 @@
 
 - **AI 對儀表板的解讀與我的查證**：請見 [`DATA_REPORT.md`](DATA_REPORT.md) 第 3.2–3.3 節。
 - **查證後的一句話總結**：查證後，我發現 AI 的解讀「數字指標趨勢正確，但對實際檢索效果的推斷過於樂觀」，例如 TAR 達到 100% 僅代表符合開頭標題語法，並不保證每個區塊皆具備高語意品質（如純表單編號），必須透過實際抽查檔案才能驗證資料清洗的真正品質。
+
+---
+
+## Week 10：關鍵字檢索 vs 語意檢索
+
+- **AI 協作範圍**：僅向 AI 詢問 `np.argsort(-scores)` 由大到小排序的語法，以及 `cosine` 向量正規化（`np.linalg.norm`）與 BM25 斷詞流程的觀念確認。
+- **我的實作與查證**：自行完成 `10_vector_similarity.ipynb` 的 7 個 `TODO`、人工逐題判讀 10 題前 3 名條文內容（包含長條文 `圖書館管理作業規範#94` 與 `學生獎懲規定#6`）並撰寫 2 題自訂問題，執行後確認 `hit@3`（TF-IDF `0.40`、BM25 `0.50`、Dense `0.80`）與所有斷言通過。
+
+---
+
+## Week 12：切塊策略與向量索引
+
+- **AI 協作範圍**：向 AI 確認 `fixed_chunks` 步長計算（`step = size - overlap`）在字串尾端剩餘字元的切片邊界行為，以及 `np.mean` 計算布林比例的寫法。
+- **我的實作與查證**：自行完成 `12_vector_indexing.ipynb` 的切塊與評估程式，並從 `data/processed_v2/` 親自挑選兩題對應條文片段，執行後比對 4 種策略的 `hit@k` 與總字數（策略 D 的 `hit@5` 達 `0.88`，前 5 名最大總字數降至 `1,832`），並確認 `.gitignore` 已排除向量與切塊暫存檔。
+
+---
+
+## Week 13：API Key 設定與無條文測試
+
+- **AI 協作範圍**：向 AI 確認 `.env` 檔案格式與 `git check-ignore` 檢查是否被忽略的指令用法。
+- **我的實作與查證**：自行申請 Groq API key 並建立 `.env`，執行 `13_api_check.ipynb` 驗證 API 連線與 `.gitignore` 安全檢查通過；觀察到無條文時模型將「心理健康假」錯答為 30 天（實際校規為 7 天），並以此撰寫本週反思。
+
+---
+
+## Week 14：檢索增強生成 (RAG) 與 Streamlit 網頁介面
+
+- **AI 協作範圍**：向 AI 詢問 Streamlit 的 `st.slider` 與按鈕搭配 `st.session_state` 觸發查詢的寫法，以及 `build_prompt` 格式化字串的語法細節。
+- **我的實作與查證**：自行完成 `14_rag_pipeline.ipynb` 的 `retrieve`、`build_prompt`、`rag` 與 3 題自訂測試，並打開 `data/processed_v2/` 逐條查證模型回答與法規條號（11 題測試中「校規有」答對 5 / 8、「校規沒有」3 / 3 正確回答找不到）；同時完成 `app/app.py` 客製化並於本地瀏覽器實測與截圖存檔。

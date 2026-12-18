@@ -88,3 +88,10 @@ Teacher instructions: [`week09_midterm.md`](reports/instructions/week09_midterm.
 ```bash
 streamlit run app/app.py
 ```
+
+---
+
+### Week 15: Final Technical Challenge Report
+- [x] 完成 `notebooks/15_final_questions.ipynb`（`SEED: MAPLE699`、驗證碼 `12808748`）並產生 `week15_final_questions.json`
+- [x] 使用 `find()` 親自查證兩題指定問題並完成 `FINAL_REPORT.md` 第 1–5 節
+- [x] 更新 `AI_USAGE.md`（Week 15 段落）

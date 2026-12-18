@@ -7,7 +7,7 @@
 
 | 工具 (例：ChatGPT、Gemini、Claude、Copilot) | 版本 / 方案 (例：免費版) | 用在哪幾週 |
 |---|---|---|
-| Gemini / ChatGPT | 免費版 | Week 04, Week 08, Week 09, Week 10, Week 12, Week 13, Week 14 |
+| Gemini / ChatGPT | 免費版 | Week 04, Week 08, Week 09, Week 10, Week 12, Week 13, Week 14, Week 15 |
 
 ---
 
@@ -105,3 +105,10 @@
 
 - **AI 協作範圍**：向 AI 詢問 Streamlit 的 `st.slider` 與按鈕搭配 `st.session_state` 觸發查詢的寫法，以及 `build_prompt` 格式化字串的語法細節。
 - **我的實作與查證**：自行完成 `14_rag_pipeline.ipynb` 的 `retrieve`、`build_prompt`、`rag` 與 3 題自訂測試，並打開 `data/processed_v2/` 逐條查證模型回答與法規條號（11 題測試中「校規有」答對 5 / 8、「校規沒有」3 / 3 正確回答找不到）；同時完成 `app/app.py` 客製化並於本地瀏覽器實測與截圖存檔。
+
+---
+
+## Week 15：期末技術挑戰報告 (Final Report)
+
+- **AI 協作範圍**：僅向 AI 詢問第 3.1 節中「檢索決定性與生成隨機性」的原理說明，以及第 4.2 節設計提示詞注入測試句的語句建議。
+- **我的實作與查證**：自行於 `15_final_questions.ipynb` 填入學號 `U12627901` 與 `MAPLE699` 取得指定題目與驗證碼（`12808748`），親自執行 `rag()` 與 `find("Wi-Fi")`、`find("密碼")`、`find("銷過")`、`find("改過")` 核對《學生獎懲規定》第 17 條原文，並完成第 3 節改問法實測與第 4 節防禦測試後撰寫 `FINAL_REPORT.md`。
